@@ -1638,6 +1638,7 @@
 
         <div class="gallery-filters reveal" role="tablist" aria-label="Photo Categories">
           <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Photos</button>
+          <button type="button" class="filter-btn" data-filter="portraits" role="tab" aria-selected="false">Portraits</button>
           <button type="button" class="filter-btn" data-filter="jaipur" role="tab" aria-selected="false">Jaipur</button>
           <button type="button" class="filter-btn" data-filter="cricket" role="tab" aria-selected="false">Matchday (GT vs RR)</button>
         </div>
@@ -1878,8 +1879,15 @@
         }
       ];
 
-      // Personal Photos sourced from YouTube (@harshrajramam/posts)
+      // Personal Photos (local portrait + YouTube @harshrajramam/posts)
       const GALLERY_ITEMS = [
+        {
+          category: "portraits",
+          categoryLabel: "Portraits",
+          title: "Harsh Raj Ramam — Studio Portrait",
+          src: "assets/harsh-raj-ramam-portrait.jpg",
+          caption: "Official portrait of Harsh Raj Ramam."
+        },
         {
           category: "jaipur",
           categoryLabel: "Jaipur",
