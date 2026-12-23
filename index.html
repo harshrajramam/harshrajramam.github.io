@@ -1825,6 +1825,8 @@
           title: "Class 12 (Commerce Stream) — Rajkiyakrit +2 High School, Garhpura (BSEB)",
           description:
             "Admitted to the Commerce stream in June 2023 and passed the BSEB Class 12 board examination in March 2025 with 93.6%, securing 1st Rank in Begusarai District.",
+          sourceUrl: "https://www.livehindustan.com/lh-img/smart/img/2025/03/25/original/topper_list_1742903344164.pdf",
+          sourceLabel: "District Topper List (PDF)",
           tags: ["BSEB Class 12", "District Topper", "Commerce Stream"]
         },
         {
@@ -1913,6 +1915,7 @@
             <p class="timeline-desc">${item.description}</p>
             <div class="timeline-tags">
               ${item.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+              ${item.sourceUrl ? `<a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="tag" style="color: var(--accent); border-color: #bfdbfe; background: var(--accent-soft);">${item.sourceLabel || "Source"} &nearr;</a>` : ""}
             </div>
           </article>
         `
