@@ -1,4 +1,4 @@
-# app-ads.txt for Harsh Raj Ramam (officially Harsh Raj)
+# app-ads.txt for Harsh Raj Ramam
 # Official Developer Website: https://harshrramam.github.io/
 # Replace pub-0000000000000000 with your verified Google AdMob Publisher ID before enabling ads.
 google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
