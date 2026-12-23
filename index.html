@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Harsh Raj Ramam (Harsh Raj) — Independent Software Developer &amp; CA Inter (ICAI)</title>
   <meta name="description" content="Official portfolio and developer website of Harsh Raj Ramam (officially Harsh Raj), an Independent Software Developer and CA Intermediate student (ICAI) based in Patna, Bihar, India. Merging scalable software architecture with robust business &amp; financial logic." />
-  <meta name="keywords" content="Harsh Raj Ramam, Harsh Raj, Independent Software Developer, Android Developer, SwiftPact, Google Play Developer, CA Intermediate, ICAI, Patna, Bihar, India" />
+  <meta name="keywords" content="Harsh Raj Ramam, Harsh Raj, Independent Software Developer, Android Developer, SwiftPact, Honhar International School, Google Play Developer, CA Intermediate, ICAI, Patna, Begusarai, Bihar, India" />
   <meta name="author" content="Harsh Raj Ramam (Harsh Raj)" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#fafaf9" />
@@ -30,10 +30,10 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="https://0.gravatar.com/avatar/a365e5c6636d7e0cacfcc4e09f1523972983353cd1204d154f05f92bdf1ab02a?size=128" />
 
-  <!-- Fonts -->
+  <!-- Custom Typography: DM Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -52,10 +52,20 @@
       "addressRegion": "Bihar",
       "addressCountry": "IN"
     },
-    "alumniOf": {
-      "@type": "EducationalOrganization",
-      "name": "Institute of Chartered Accountants of India (ICAI)"
-    },
+    "alumniOf": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "Institute of Chartered Accountants of India (ICAI)"
+      },
+      {
+        "@type": "EducationalOrganization",
+        "name": "Rajkiyakrit +2 High School, Garhpura"
+      },
+      {
+        "@type": "EducationalOrganization",
+        "name": "St. Paul Sr. Sec. School, Bahdarpur, Begusarai"
+      }
+    ],
     "knowsAbout": [
       "Android App Development",
       "Web Architecture",
@@ -82,7 +92,7 @@
       --bg-page: #fafaf9;
       --bg-surface: #ffffff;
       --bg-subtle: #f4f4f2;
-      --bg-nav: rgba(250, 250, 249, 0.86);
+      --bg-nav: rgba(250, 250, 249, 0.88);
       --border: #e5e5e3;
       --border-strong: #d4d4d0;
       --ink-primary: #111827;
@@ -98,7 +108,7 @@
       --radius-pill: 9999px;
       --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
       --shadow-sm: 0 4px 16px -4px rgba(17, 24, 39, 0.06);
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --container-max: 1080px;
       --nav-height: 64px;
@@ -125,6 +135,7 @@
       min-height: 100vh;
       overflow-x: hidden;
       line-height: 1.65;
+      font-family: var(--font-sans);
     }
 
     a {
@@ -158,7 +169,7 @@
     }
 
     .section-header {
-      max-width: 640px;
+      max-width: 660px;
       margin-bottom: 40px;
     }
 
@@ -188,7 +199,6 @@
       line-height: 1.65;
     }
 
-    /* Clean Minimalist Card */
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -202,7 +212,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -440,7 +449,7 @@
       align-items: center;
     }
 
-    /* Minimalist Profile Card */
+    /* Profile Card */
     .profile-card {
       padding: 24px;
     }
@@ -658,14 +667,15 @@
       color: var(--ink-secondary);
     }
 
-    /* Google Play Showcase */
+    /* Google Play & Projects Showcase */
     .play-showcase {
       overflow: hidden;
+      margin-bottom: 20px;
     }
 
     .play-banner-wrap {
       position: relative;
-      height: 200px;
+      height: 220px;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
       background: var(--bg-subtle);
@@ -750,7 +760,7 @@
     .app-desc {
       color: var(--ink-secondary);
       font-size: 0.95rem;
-      max-width: 640px;
+      max-width: 660px;
       margin-bottom: 18px;
     }
 
@@ -760,10 +770,31 @@
       gap: 10px;
     }
 
+    .project-card {
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .project-card p {
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      max-width: 640px;
+    }
+
     /* Clean Hairline Timeline */
     .timeline-wrapper {
       position: relative;
-      max-width: 780px;
+      max-width: 820px;
       padding-left: 28px;
     }
 
@@ -799,6 +830,14 @@
       box-shadow: 0 0 0 1px var(--border-strong);
     }
 
+    .timeline-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .timeline-year {
       display: inline-block;
       font-family: var(--font-mono);
@@ -809,7 +848,18 @@
       border: 1px solid #dbeafe;
       padding: 3px 10px;
       border-radius: 6px;
-      margin-bottom: 10px;
+    }
+
+    .timeline-highlight {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid #bbf7d0;
+      padding: 3px 9px;
+      border-radius: 6px;
     }
 
     .timeline-title {
@@ -831,7 +881,7 @@
       gap: 6px;
     }
 
-    /* Filterable Gallery & Lightbox */
+    /* Personal Photos Gallery & Lightbox */
     .gallery-filters {
       display: flex;
       flex-wrap: wrap;
@@ -1175,9 +1225,9 @@
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-          <li><a href="#apps" class="nav-link" data-section="apps">Apps</a></li>
-          <li><a href="#timeline" class="nav-link" data-section="timeline">Timeline</a></li>
-          <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+          <li><a href="#apps" class="nav-link" data-section="apps">Apps &amp; Work</a></li>
+          <li><a href="#timeline" class="nav-link" data-section="timeline">Journey</a></li>
+          <li><a href="#gallery" class="nav-link" data-section="gallery">Photos</a></li>
           <li><a href="#connect" class="nav-link" data-section="connect">Connect</a></li>
         </ul>
       </nav>
@@ -1211,9 +1261,9 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <a href="#about" class="nav-link" data-section="about">About &amp; Expertise</a>
-    <a href="#apps" class="nav-link" data-section="apps">Google Play &amp; SwiftPact</a>
-    <a href="#timeline" class="nav-link" data-section="timeline">Career &amp; Education Timeline</a>
-    <a href="#gallery" class="nav-link" data-section="gallery">Photo &amp; Project Gallery</a>
+    <a href="#apps" class="nav-link" data-section="apps">Apps &amp; Client Work</a>
+    <a href="#timeline" class="nav-link" data-section="timeline">Education &amp; Career Journey</a>
+    <a href="#gallery" class="nav-link" data-section="gallery">Personal Photo Gallery</a>
     <a href="#connect" class="nav-link" data-section="connect">Connected Profiles</a>
     <a href="privacy.html" class="nav-link">Privacy Policy</a>
   </div>
@@ -1287,12 +1337,12 @@
               <div class="profile-meta-value">CA Inter (ICAI)</div>
             </div>
             <div class="profile-meta-box">
-              <div class="profile-meta-label">Published App</div>
-              <div class="profile-meta-value">SwiftPact</div>
+              <div class="profile-meta-label">Class 12 (BSEB)</div>
+              <div class="profile-meta-value">93.6% &bull; 1st Dist.</div>
             </div>
             <div class="profile-meta-box">
-              <div class="profile-meta-label">Focus</div>
-              <div class="profile-meta-value">FinTech &amp; Systems</div>
+              <div class="profile-meta-label">Published App</div>
+              <div class="profile-meta-value">SwiftPact</div>
             </div>
           </div>
 
@@ -1378,10 +1428,10 @@
         <div class="card about-narrative reveal">
           <div>
             <p>
-              As an independent software developer and CA Intermediate student with the Institute of Chartered Accountants of India (ICAI), I work at the intersection of modern software engineering and enterprise business finance.
+              Starting from Begusarai and now based in Patna, Bihar, I have paired an academic foundation in Commerce (93.6% in Class 12 BSEB, 1st in Begusarai District; 220 marks in CA Foundation) with self-directed software engineering since 2021.
             </p>
             <p>
-              Understanding financial accounting, auditing standards, regulatory compliance, and commercial logic allows me to architect Android applications and web platforms that solve real operational problems cleanly and transparently.
+              As an independent software developer and CA Intermediate student with ICAI, understanding financial accounting, auditing standards, and regulatory compliance allows me to architect Android apps and web platforms that solve real operational problems cleanly and transparently.
             </p>
           </div>
           <div class="about-highlights">
@@ -1454,7 +1504,7 @@
             </div>
             <h3>Product Strategy &amp; Execution</h3>
             <p>
-              Shipping end-to-end digital products independently—from wireframing and automation workflows to Google Play Store deployment and compliance.
+              Shipping end-to-end digital products independently—from wireframing and automation workflows to Google Play Store deployment and institutional delivery.
             </p>
             <div class="skill-tags">
               <span class="tag">Independent App Publishing</span>
@@ -1470,19 +1520,20 @@
     <section class="section" id="apps">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-label">Google Play Console</span>
-          <h2 class="section-title">Published Android Applications</h2>
+          <span class="section-label">Google Play Console &amp; Delivered Work</span>
+          <h2 class="section-title">Published Apps &amp; Projects</h2>
           <p class="section-subtitle">
-            Crafted independently with a focus on performance, clarity, and user trust—distributed on Google Play.
+            Independently engineered Android applications and web platforms focused on performance, offline reliability, and user trust.
           </p>
         </div>
 
         <article class="card play-showcase reveal">
           <div class="play-banner-wrap">
             <img
-              src="https://play-lh.googleusercontent.com/r-YqI9rl34IwlVgEL0mJ2ifs3wR6MjanVX11DZemA4TVuIJ6XJcjqr7DT8t8V2w3-RY=w3840-h2160"
+              src="https://play-lh.googleusercontent.com/F8V99wjwXEyDtjFM_J38Hild08L88xFHb4GtnHlpOTXSArVRkNPnXp45wfqfH05wD1A=w3840-h2160"
               alt="Harsh Raj Ramam Google Play Developer Banner"
               class="play-banner-img"
+              referrerpolicy="no-referrer"
               loading="lazy"
             />
           </div>
@@ -1506,6 +1557,7 @@
                 alt="SwiftPact App Icon"
                 width="96"
                 height="96"
+                referrerpolicy="no-referrer"
                 loading="lazy"
               />
             </div>
@@ -1513,12 +1565,13 @@
             <div>
               <div class="app-badges">
                 <span class="platform-badge">Android Platform</span>
-                <span class="tag">Featured Release</span>
+                <span class="tag">34 Offline Utilities</span>
+                <span class="tag">Zero Tracking</span>
               </div>
 
               <h3 class="app-title">SwiftPact</h3>
               <p class="app-desc">
-                An independently engineered Android application published on Google Play, designed with clean user workflows, reliable architecture, and transparent data practices. Built to deliver fast, friction-free utility on modern Android devices.
+                An all-in-one pocket utility app published on Google Play, packing 34 offline tools—including QR/barcode scanners, sensor instruments, unit &amp; financial calculators, Pomodoro timer, and party games—into one lightweight, 100% offline experience with no sign-ups or background tracking.
               </p>
 
               <div class="app-actions">
@@ -1537,6 +1590,19 @@
             </div>
           </div>
         </article>
+
+        <article class="card project-card reveal">
+          <div>
+            <div class="app-badges" style="margin-bottom: 6px;">
+              <span class="platform-badge">Completed Delivery</span>
+              <span class="tag">Website &amp; Android Apps</span>
+            </div>
+            <h3>Honhar International School — Digital Ecosystem</h3>
+            <p>
+              Successfully designed, developed, and delivered the institutional website and companion Android applications for Honhar International School, streamlining digital presence and mobile access.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1544,10 +1610,10 @@
     <section class="section" id="timeline">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-label">Journey &amp; Milestones</span>
-          <h2 class="section-title">Career &amp; Education Timeline</h2>
+          <span class="section-label">Education &amp; Engineering Journey</span>
+          <h2 class="section-title">Academic &amp; Career Timeline</h2>
           <p class="section-subtitle">
-            A year-by-year progression across independent software engineering and Chartered Accountancy studies.
+            A chronological record of academic milestones across Begusarai and Patna alongside independent software development.
           </p>
         </div>
 
@@ -1557,22 +1623,21 @@
       </div>
     </section>
 
-    <!-- Filterable Photo & Project Gallery with Lightbox -->
+    <!-- Personal Photo Gallery with Lightbox -->
     <section class="section" id="gallery">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-label">Visual Archive</span>
-          <h2 class="section-title">Photo &amp; Project Gallery</h2>
+          <span class="section-label">Personal Archive</span>
+          <h2 class="section-title">Photo Gallery</h2>
           <p class="section-subtitle">
-            Snapshots of shipped products, development setups, and Chartered Accountancy study milestones. Click any card to inspect in full screen.
+            Personal moments and travels from my YouTube posts (<a href="https://www.youtube.com/@harshrajramam/posts" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">@harshrajramam</a>). Click any photo to view full screen.
           </p>
         </div>
 
-        <div class="gallery-filters reveal" role="tablist" aria-label="Gallery Categories">
-          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-btn" data-filter="apps" role="tab" aria-selected="false">Apps &amp; Code</button>
-          <button type="button" class="filter-btn" data-filter="workspace" role="tab" aria-selected="false">Workspace</button>
-          <button type="button" class="filter-btn" data-filter="finance" role="tab" aria-selected="false">Finance &amp; Study</button>
+        <div class="gallery-filters reveal" role="tablist" aria-label="Photo Categories">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Photos</button>
+          <button type="button" class="filter-btn" data-filter="jaipur" role="tab" aria-selected="false">Jaipur</button>
+          <button type="button" class="filter-btn" data-filter="cricket" role="tab" aria-selected="false">Matchday (GT vs RR)</button>
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
@@ -1691,7 +1756,7 @@
           </svg>
         </button>
 
-        <img id="lightboxImg" src="" alt="" />
+        <img id="lightboxImg" src="" alt="" referrerpolicy="no-referrer" />
 
         <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next Image">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1732,95 +1797,107 @@
       const TIMELINE_MILESTONES = [
         {
           year: "2026–Present",
-          title: "Independent Software Developer & Google Play Publisher",
+          highlight: "Google Play & Client Delivery",
+          title: "Independent Software Developer & App Publisher",
           description:
-            "Building, shipping, and maintaining independent Android applications including SwiftPact on Google Play, while designing scalable web solutions and compliance-ready digital products.",
-          tags: ["SwiftPact", "Google Play Console", "Product Engineering"]
+            "Building and publishing Android apps on Google Play—including SwiftPact (34 offline utilities with zero tracking)—and successfully delivering the website and Android application suite for Honhar International School.",
+          tags: ["SwiftPact", "Honhar International School", "Google Play Console"]
         },
         {
-          year: "2025",
-          title: "CA Intermediate at ICAI & FinTech Architecture",
+          year: "Nov 2025 – Jan 2027",
+          highlight: "Jan 2027 Sitting",
+          title: "CA Intermediate — Institute of Chartered Accountants of India (ICAI)",
           description:
-            "Advancing through the Chartered Accountancy Intermediate curriculum with ICAI, applying financial accounting, auditing principles, and regulatory compliance to software system design.",
-          tags: ["CA Intermediate (ICAI)", "Auditing & Compliance", "Financial Systems"]
+            "Registered for CA Intermediate in November 2025. Rescheduled the September 2026 sitting to the January 2027 examination cycle while continuing software architecture and financial systems work.",
+          tags: ["CA Intermediate", "ICAI", "Accounting & Auditing"]
         },
         {
-          year: "2024",
-          title: "Full-Stack Web & Android Engineering",
+          year: "Apr 2025 – Sep 2025",
+          highlight: "220 Marks",
+          title: "CA Foundation — ICAI",
           description:
-            "Expanded hands-on engineering across modern web architectures, RESTful APIs, responsive UI/UX systems, and native Android application workflows.",
-          tags: ["Android SDK", "Web Architecture", "UI/UX Systems"]
+            "Registered in April 2025 immediately following senior secondary board examinations and cleared the September 2025 CA Foundation attempt with 220 marks.",
+          tags: ["CA Foundation", "ICAI", "Commerce & Law"]
         },
         {
-          year: "2023 & Earlier",
-          title: "Foundation in Programming & Commerce in Patna, Bihar",
+          year: "Jun 2023 – Mar 2025",
+          highlight: "93.6% • 1st in Begusarai District",
+          title: "Class 12 (Commerce Stream) — Rajkiyakrit +2 High School, Garhpura (BSEB)",
           description:
-            "Established core foundations in computer programming, algorithmic problem-solving, and commerce principles in Patna, Bihar, India.",
-          tags: ["Computer Science", "Commerce Foundations", "Patna, Bihar"]
+            "Admitted to the Commerce stream in June 2023 and passed the BSEB Class 12 board examination in March 2025 with 93.6%, securing 1st Rank in Begusarai District.",
+          tags: ["BSEB Class 12", "District Topper", "Commerce Stream"]
+        },
+        {
+          year: "May 2023",
+          highlight: "92.2% (CBSE)",
+          title: "Class 10 — St. Paul Sr. Sec. School, Bahdarpur, Begusarai",
+          description:
+            "Completed middle and secondary schooling (Classes 6–10) at St. Paul Sr. Sec. School, Bahdarpur, Begusarai, graduating in May 2023 with 92.2% in CBSE.",
+          tags: ["CBSE Class 10", "Begusarai", "92.2%"]
+        },
+        {
+          year: "2021–2023",
+          highlight: "Self-Taught Transition",
+          title: "Early Coding & Independent App Exploration",
+          description:
+            "Started structured coding in 2021 with WhiteHat Jr (BYJU'S). When the company restructured and paused live classes during its 2022–2023 operational scale-back, continued independently—building websites, games, and Android apps before launching a Google Play Console account.",
+          tags: ["Web & Game Dev", "Android SDK", "Self-Directed Engineering"]
+        },
+        {
+          year: "Early Schooling",
+          highlight: "Foundations",
+          title: "Primary & Preparatory Education — Begusarai & Sonma",
+          description:
+            "Began schooling in LKG at Option Public School, Sonma, followed by primary education (UKG to Class 5) at St. Paul Public School, Suhird Nagar, Begusarai.",
+          tags: ["Option Public School", "St. Paul Public School", "Begusarai"]
         }
       ];
 
+      // Personal Photos sourced from YouTube (@harshrajramam/posts)
       const GALLERY_ITEMS = [
         {
-          category: "apps",
-          categoryLabel: "Apps & Code",
-          title: "SwiftPact — Android App Architecture",
-          src: "assets/gallery-1.jpg",
-          fallbackSrc: "https://play-lh.googleusercontent.com/r-YqI9rl34IwlVgEL0mJ2ifs3wR6MjanVX11DZemA4TVuIJ6XJcjqr7DT8t8V2w3-RY=w3840-h2160",
-          caption: "SwiftPact product showcase and Google Play developer ecosystem."
+          category: "jaipur",
+          categoryLabel: "Jaipur",
+          title: "Hawa Mahal — Palace of Winds",
+          src: "https://yt3.ggpht.com/uzv83dCu67CwCCZY5uEv4MigzXtxQHhD85g1eUw9t5vZ8rHPN4MPk0wSiCfFoSNl1Jw0cdzV8i1A=s1600-c-fcrop64=1,20000000dfffffff-nd-v1",
+          caption: "953 windows and a million stories — Jaipur, Rajasthan."
         },
         {
-          category: "workspace",
-          categoryLabel: "Workspace",
-          title: "Independent Development Desk — Patna",
-          src: "assets/gallery-2.jpg",
-          fallbackSrc: "",
-          caption: "Minimalist engineering setup for mobile and web development."
+          category: "jaipur",
+          categoryLabel: "Jaipur",
+          title: "Pink City Heritage",
+          src: "https://yt3.ggpht.com/Ix-hheqxApBA9bTwl0hjhcX1KVk_ZXyan4EOnp4c0V1_oX0y7RfI5ai0rM-LbZtJ2P1wTFuWb-pY=s1080-c-fcrop64=1,00000000ffffffff-nd-v1",
+          caption: "Exploring Jaipur's architecture and heritage."
         },
         {
-          category: "finance",
-          categoryLabel: "Finance & Study",
-          title: "CA Intermediate (ICAI) Study & Auditing",
-          src: "assets/gallery-3.jpg",
-          fallbackSrc: "",
-          caption: "Bridging financial accounting and statutory compliance with code."
+          category: "cricket",
+          categoryLabel: "Matchday",
+          title: "GT vs RR — Stadium Atmosphere",
+          src: "https://yt3.ggpht.com/jutHMrBE3DJtbEU1JOQYBs2pnWoWSTpwYH72eaPx91j1ItfZO9wFwgjB2M_00JaTp_N9HT_m4cfJbQ=s1600-c-fcrop64=1,20000000dfffffff-nd-v1",
+          caption: "Live matchday at GT vs RR."
         },
         {
-          category: "apps",
-          categoryLabel: "Apps & Code",
-          title: "UI/UX Component Systems & Prototyping",
-          src: "assets/gallery-4.jpg",
-          fallbackSrc: "",
-          caption: "Designing clean, accessible interfaces with crisp typography."
+          category: "cricket",
+          categoryLabel: "Matchday",
+          title: "GT vs RR — Under the Lights",
+          src: "https://yt3.ggpht.com/2Dy5PLgIQXpsKOqFfsXEtaN_KcoioCKrC3hF7x146DHOyeHSvBPIVpXuSrOvHAck6vT-OqvnglIm8A=s1600-c-fcrop64=1,20000000dfffffff-nd-v1",
+          caption: "Evening cricket action — GT vs RR."
         },
         {
-          category: "workspace",
-          categoryLabel: "Workspace",
-          title: "Workflow Automation & CLI Tooling",
-          src: "assets/gallery-5.jpg",
-          fallbackSrc: "",
-          caption: "Streamlining independent app releases and repository management."
+          category: "cricket",
+          categoryLabel: "Matchday",
+          title: "GT vs RR — Match Moments",
+          src: "https://yt3.ggpht.com/3XRysFJtGr6plNXqLGh9iFN49eQHiv74NKrMs7aqyxRSydJfkAoXi6BRNIGsdOun6O3CM21nX_Yk=s960-c-fcrop64=1,20000000dfffffff-nd-v1",
+          caption: "Snapshots from the stands during GT vs RR."
         },
         {
-          category: "finance",
-          categoryLabel: "Finance & Study",
-          title: "Business Logic & Financial Modeling",
-          src: "assets/gallery-6.jpg",
-          fallbackSrc: "",
-          caption: "Translating enterprise financial rules into deterministic software logic."
+          category: "cricket",
+          categoryLabel: "Matchday",
+          title: "GT vs RR — Field View",
+          src: "https://yt3.ggpht.com/jBe1QcV0QydKXQKqJbAI4zADJsNgUrNeM92AH62UzSSKEYPc8q8tUCbU5DUOibETudXO6Hyi5QDq=s900-c-fcrop64=1,38000000c7ffffff-nd-v1",
+          caption: "Matchday energy and crowd atmosphere."
         }
       ];
-
-      function createSvgFallback(title, categoryLabel) {
-        const svg = `
-          <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-            <rect width="800" height="600" fill="#f4f4f2"/>
-            <rect x="40" y="40" width="720" height="520" rx="16" fill="#ffffff" stroke="#e5e5e3" stroke-width="2"/>
-            <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#71717a" font-family="monospace" font-size="16" letter-spacing="2">${categoryLabel.toUpperCase()}</text>
-            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#111827" font-family="sans-serif" font-weight="600" font-size="22">${title.replace(/&/g, "&amp;")}</text>
-          </svg>`;
-        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-      }
 
       const timelineContainer = document.getElementById("timelineContainer");
       if (timelineContainer) {
@@ -1828,7 +1905,10 @@
           (item) => `
           <article class="card timeline-item reveal">
             <span class="timeline-node" aria-hidden="true"></span>
-            <span class="timeline-year">${item.year}</span>
+            <div class="timeline-meta">
+              <span class="timeline-year">${item.year}</span>
+              ${item.highlight ? `<span class="timeline-highlight">${item.highlight}</span>` : ""}
+            </div>
             <h3 class="timeline-title">${item.title}</h3>
             <p class="timeline-desc">${item.description}</p>
             <div class="timeline-tags">
@@ -1841,9 +1921,8 @@
 
       const galleryGrid = document.getElementById("galleryGrid");
       if (galleryGrid) {
-        galleryGrid.innerHTML = GALLERY_ITEMS.map((item, idx) => {
-          const fallback = item.fallbackSrc || createSvgFallback(item.title, item.categoryLabel);
-          return `
+        galleryGrid.innerHTML = GALLERY_ITEMS.map(
+          (item, idx) => `
             <article
               class="gallery-card reveal"
               data-category="${item.category}"
@@ -1857,8 +1936,7 @@
                   src="${item.src}"
                   alt="${item.title}"
                   loading="lazy"
-                  data-fallback="${fallback}"
-                  onerror="if(!this.dataset.failed){this.dataset.failed='1';this.src=this.dataset.fallback;}"
+                  referrerpolicy="no-referrer"
                 />
               </div>
               <div class="gallery-meta">
@@ -1866,8 +1944,8 @@
                 <h3 class="gallery-caption">${item.title}</h3>
               </div>
             </article>
-          `;
-        }).join("");
+          `
+        ).join("");
       }
 
       const revealEls = document.querySelectorAll(".reveal");
@@ -1979,10 +2057,7 @@
         const item = GALLERY_ITEMS[itemIndex];
         if (!item) return;
 
-        const cardImg = galleryCards[itemIndex]?.querySelector("img");
-        const resolvedSrc = cardImg ? cardImg.src : item.fallbackSrc || createSvgFallback(item.title, item.categoryLabel);
-
-        lightboxImg.src = resolvedSrc;
+        lightboxImg.src = item.src;
         lightboxImg.alt = item.title;
         lightboxCategory.textContent = item.categoryLabel;
         lightboxTitle.textContent = `${item.title} — ${item.caption}`;
