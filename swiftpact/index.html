@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftPact — All-in-One Everyday Utility Suite | Harsh Raj Ramam</title>
+  <meta name="description" content="SwiftPact is an all-in-one offline-first Android multi-utility suite featuring 34 daily tools across 6 categories, built by Harsh Raj Ramam." />
+  <meta name="theme-color" content="#fafaf9" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #fafaf9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f4f4f2;
+      --border: #e5e5e3;
+      --border-strong: #d4d4d0;
+      --ink-primary: #111827;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    a, a:visited, a:active, a:focus {
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .container { width: 100%; max-width: 960px; margin-inline: auto; padding: 32px 20px 72px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 18px; margin-bottom: 28px; border-bottom: 1px solid var(--border);
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px;
+      background: var(--bg-surface); border: 1px solid var(--border-strong); font-size: 0.88rem; font-weight: 500;
+    }
+    .back-link:hover { background: var(--bg-subtle); }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: clamp(20px, 4vw, 34px); margin-bottom: 20px;
+    }
+    .app-hero { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .app-icon {
+      width: 92px; height: 92px; border-radius: 22px; border: 1px solid var(--border);
+      object-fit: cover; flex-shrink: 0;
+    }
+    .app-title { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .app-sub { color: var(--ink-secondary); font-size: 0.98rem; max-width: 620px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+    }
+    .btn-primary { background: var(--ink-primary); color: #ffffff !important; border: 1px solid var(--ink-primary); }
+    .btn-secondary { background: var(--bg-subtle); border: 1px solid var(--border); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pill {
+      font-family: var(--font-mono); font-size: 0.74rem; padding: 4px 10px; border-radius: 6px;
+      background: var(--green-soft); border: 1px solid #bbf7d0; color: var(--green);
+    }
+    h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.015em; }
+    .section-desc { color: var(--ink-secondary); font-size: 0.94rem; margin-bottom: 20px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .cat-box {
+      padding: 18px; border-radius: 12px; background: var(--bg-page); border: 1px solid var(--border);
+      min-width: 0;
+    }
+    .cat-box h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .cat-box ul { list-style: none; display: grid; gap: 6px; color: var(--ink-secondary); font-size: 0.9rem; }
+    .cat-box li::before { content: "• "; color: var(--ink-muted); }
+    .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .spec-item { padding: 14px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .spec-label { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 3px; }
+    .spec-val { font-size: 0.92rem; font-weight: 600; word-break: break-word; }
+    @media (max-width: 680px) { .cat-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="../index.html#apps" class="back-link">&larr; Back to Portfolio</a>
+      <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted);">com.coffye.eezmmd</span>
+    </div>
+
+    <section class="card">
+      <div class="app-hero">
+        <img
+          src="https://play-lh.googleusercontent.com/_Th-3NRWbEGoC6ReTGqY8Wd5moZfxB8g4pykt_dCNP-bIlXH1R7OBdMmY5VVMc8Ar2HgLBp-_GVZeblctldfA18=s256"
+          alt="SwiftPact Icon"
+          class="app-icon"
+          referrerpolicy="no-referrer"
+        />
+        <div style="min-width: 0; flex: 1;">
+          <h1 class="app-title">SwiftPact</h1>
+          <p class="app-sub">
+            All-in-one everyday multi-utility suite for Android. Fast, lightweight, offline-first calculation tools, media player, sensors, decision makers, and party essentials in one unified interface.
+          </p>
+        </div>
+      </div>
+
+      <div class="pills">
+        <span class="pill">100% On-Device Processing</span>
+        <span class="pill">No Accounts Required</span>
+        <span class="pill">Android 15 &amp; 16 Ready</span>
+        <span class="pill">34 Daily Smart Utilities</span>
+      </div>
+
+      <div class="actions">
+        <a href="https://play.google.com/store/apps/details?id=com.coffye.eezmmd" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          View on Google Play &nearr;
+        </a>
+        <a href="privacypolicy.html" class="btn btn-secondary">Privacy Policy</a>
+        <a href="termsandservice.html" class="btn btn-secondary">Terms of Service</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>34 Daily Smart Utilities</h2>
+      <p class="section-desc">Everything you need in a single responsive app, organized across six intuitive categories.</p>
+      <div class="cat-grid">
+        <div class="cat-box">
+          <h3>Decisions &amp; Social</h3>
+          <ul>
+            <li>Dice Roller (Multi-die support)</li>
+            <li>3D Animated Coin Flip</li>
+            <li>Random Number &amp; Range Generator</li>
+            <li>Custom List Picker &amp; Sorter</li>
+            <li>Spinning Wheel of Fortune</li>
+            <li>Imposter Group Party Game Mode</li>
+          </ul>
+        </div>
+        <div class="cat-box">
+          <h3>Finance &amp; Mathematics</h3>
+          <ul>
+            <li>Smart Tip &amp; Bill Splitter</li>
+            <li>Loan, EMI &amp; Interest Calculator</li>
+            <li>Real-Time Currency Converter</li>
+            <li>Sale, Discount &amp; Tax Calculator</li>
+            <li>Universal Unit &amp; Metrics Converter</li>
+          </ul>
+        </div>
+        <div class="cat-box">
+          <h3>Media &amp; Visual Tools</h3>
+          <ul>
+            <li>Local Video Player (16:9 &amp; Fullscreen)</li>
+            <li>Network Stream Video Player</li>
+            <li>HQ Audio Voice Recorder</li>
+            <li>Fast QR &amp; Barcode Scanner</li>
+            <li>Flashlight &amp; Strobe Controller</li>
+            <li>Hex / RGB Color Palette Picker</li>
+          </ul>
+        </div>
+        <div class="cat-box">
+          <h3>Time &amp; Productivity</h3>
+          <ul>
+            <li>High-Precision Lap Stopwatch</li>
+            <li>Multi-Preset Countdown Timer</li>
+            <li>World Time Clock &amp; Timezones</li>
+            <li>Quick Notes &amp; Offline Scratchpad</li>
+            <li>Text Case &amp; Lettering Converter</li>
+            <li>Live Word &amp; Character Counter</li>
+          </ul>
+        </div>
+        <div class="cat-box">
+          <h3>Sensors &amp; Precision</h3>
+          <ul>
+            <li>Digital Compass with Azimuth</li>
+            <li>Decibel Sound &amp; Noise Meter</li>
+            <li>2D Spirit Bubble Incline Level</li>
+            <li>On-Screen Calibration Ruler / Scale</li>
+            <li>Device Hardware Sensor Diagnostics</li>
+          </ul>
+        </div>
+        <div class="cat-box">
+          <h3>Health &amp; Daily Care</h3>
+          <ul>
+            <li>Body Mass Index (BMI) Calculator</li>
+            <li>Daily Water Hydration Tracker</li>
+            <li>Guided Breathing Relaxation Coach</li>
+            <li>Age &amp; Date Difference Calculator</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>App Specifications &amp; Transparency</h2>
+      <p class="section-desc">Engineered for a lightweight footprint, minimal battery consumption, and compliance.</p>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="spec-label">Package ID</div>
+          <div class="spec-val">com.coffye.eezmmd</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Developer</div>
+          <div class="spec-val">Harsh Raj Ramam</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Distribution</div>
+          <div class="spec-val">Google Play Store</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    ["copy", "cut", "contextmenu"].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault()));
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "x"].includes(e.key.toLowerCase())) e.preventDefault();
+    });
+  </script>
+</body>
+</html>

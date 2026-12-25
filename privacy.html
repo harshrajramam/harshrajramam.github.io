@@ -37,6 +37,13 @@
       padding: 0;
     }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
     body {
       min-height: 100vh;
       background-color: var(--bg-page);
@@ -46,9 +53,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: var(--accent);
+    a, a:visited, a:active {
+      color: inherit;
       text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     a:hover {
@@ -219,12 +227,18 @@
       <div class="dev-box">
         <p><strong>Independent Developer:</strong> Harsh Raj Ramam</p>
         <p style="font-size: 0.84rem; color: var(--ink-muted);"><strong>Document Name:</strong> Harsh Raj</p>
-        <p><strong>Location:</strong> Patna, Bihar, India</p>
+        <p><strong>Location:</strong> Begusarai, Bihar, India</p>
         <p><strong>Developer Website:</strong> <a href="https://harshrramam.github.io/">https://harshrramam.github.io/</a></p>
         <p><strong>Google Play Developer Page:</strong> <a href="https://play.google.com/store/apps/dev?id=6235493341517229057" target="_blank" rel="noopener noreferrer">Google Play Storefront</a></p>
         <p><strong>Connected Profile Hub:</strong> <a href="https://harshrajramam.info/" target="_blank" rel="noopener noreferrer">https://harshrajramam.info/</a></p>
       </div>
     </article>
   </main>
+  <script>
+    ["copy", "cut", "contextmenu"].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault()));
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "x"].includes(e.key.toLowerCase())) e.preventDefault();
+    });
+  </script>
 </body>
 </html>

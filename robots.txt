@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /assets/
+Disallow: /privacy.html
+Disallow: /swiftpact/privacypolicy.html
+Disallow: /swiftpact/termsandservice.html
+Disallow: /honhar-international-school/privacypolicy.html
+Disallow: /sangam-electric/privacypolicy.html
