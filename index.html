@@ -793,6 +793,41 @@
       text-overflow: ellipsis;
     }
 
+    .project-card {
+      margin-top: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .project-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .project-card p {
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+      max-width: 680px;
+    }
+
     /* Clean Hairline Timeline */
     .timeline-wrapper {
       position: relative;
@@ -1598,22 +1633,6 @@
             </div>
           </a>
 
-          <a href="honhar-international-school/" class="card app-row-card reveal">
-            <img
-              src="https://play-lh.googleusercontent.com/MKPz6oS3HGTKaqxDN4jb7Ozsci17jMOAmtRv_-9wTrPMFj0QcS__eLmFJVvrVCr0i14Qnll_pWXsC-kFVheC=s256"
-              alt="Honhar International School"
-              class="app-row-icon"
-              width="72"
-              height="72"
-              referrerpolicy="no-referrer"
-              loading="lazy"
-            />
-            <div class="app-row-body">
-              <h3 class="app-row-name">Honhar International School</h3>
-              <p class="app-row-desc">Official Android application for Honhar International School to manage exams, academic results, and student attendance.</p>
-            </div>
-          </a>
-
           <a href="sangam-electric/" class="card app-row-card reveal">
             <img
               src="https://play-lh.googleusercontent.com/-VXowdGdaay0HF-x3x7RJvtjn6J4t0aN5qRFI1eerBjpxes_DAOjmi_YYgNJmLx0__lLeRnCcKRjkTm1AZpvEg=s256"
@@ -1630,6 +1649,17 @@
             </div>
           </a>
         </div>
+
+        <a href="honhar-international-school/" class="card project-card reveal">
+          <div>
+            <div class="project-card-label">Completed Project &bull; Website &amp; Android Apps</div>
+            <h3>Honhar International School — Digital Ecosystem</h3>
+            <p>
+              Successfully designed, developed, and delivered the institutional website and companion Android applications for Honhar International School, streamlining digital presence, exams, results, and attendance.
+            </p>
+          </div>
+          <span class="connect-arrow" aria-hidden="true">&nearr;</span>
+        </a>
       </div>
     </section>
 
