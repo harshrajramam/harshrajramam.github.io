@@ -349,6 +349,48 @@
 
     .ctrl-btn:hover { background: rgba(255, 255, 255, 0.25); }
     .ctrl-btn.active { background: var(--green); }
+
+    /* Start Overlay for Browser Audio Policy */
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: rgba(250, 250, 249, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.35s ease;
+    }
+
+    .start-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .start-btn {
+      background: var(--ink-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-family: var(--font-sans);
+      font-size: clamp(14px, 1.3vw, 17px);
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.16);
+      transition: transform 0.2s ease;
+    }
+
+    .start-btn:hover { transform: translateY(-2px); }
+
+    .start-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
   </style>
 </head>
 <body>
@@ -385,8 +427,15 @@
       <button type="button" class="ctrl-btn" id="prevBtn" title="Previous Slide">&larr;</button>
       <button type="button" class="ctrl-btn active" id="playBtn" title="Play / Pause (Space)">Pause</button>
       <button type="button" class="ctrl-btn" id="nextBtn" title="Next Slide">&rarr;</button>
+      <button type="button" class="ctrl-btn active" id="voiceBtn" title="Toggle Neural Voiceover">Voice: ON</button>
       <button type="button" class="ctrl-btn" id="speedBtn" title="Playback Speed">Speed: 1x</button>
       <button type="button" class="ctrl-btn" id="fsBtn" title="Fullscreen (F)">Fullscreen</button>
+    </div>
+
+    <!-- Click-to-Start Overlay (Enables Realistic Neural Audio) -->
+    <div class="start-overlay" id="startOverlay">
+      <button type="button" class="start-btn" id="startBtn">&#9654; Start Presentation with Neural Voice</button>
+      <div class="start-hint">Press F for Fullscreen &bull; Space to Pause/Play</div>
     </div>
   </div>
 
@@ -526,22 +575,27 @@
       const playBtn = document.getElementById("playBtn");
       const prevBtn = document.getElementById("prevBtn");
       const nextBtn = document.getElementById("nextBtn");
+      const voiceBtn = document.getElementById("voiceBtn");
       const speedBtn = document.getElementById("speedBtn");
       const fsBtn = document.getElementById("fsBtn");
+      const startOverlay = document.getElementById("startOverlay");
+      const startBtn = document.getElementById("startBtn");
 
       const SPEEDS = [
-        { label: "1x", factor: 1 },
-        { label: "0.75x", factor: 1.33 },
-        { label: "1.25x", factor: 0.8 }
+        { label: "1x", rate: 1, factor: 1 },
+        { label: "0.75x", rate: 0.85, factor: 1.33 },
+        { label: "1.25x", rate: 1.15, factor: 0.8 }
       ];
 
       let stageWidth = stage.clientWidth;
       let currentSlide = 0;
       let currentPoint = 0;
-      let isPlaying = true;
+      let isPlaying = false;
+      let voiceEnabled = true;
       let speedIdx = 0;
       let stepTimer = null;
       let hideCtrlTimer = null;
+      let activeAudio = null;
 
       function delay(ms) {
         return Math.round(ms * SPEEDS[speedIdx].factor);
@@ -617,6 +671,43 @@
         });
       }
 
+      function stopAudio() {
+        if (activeAudio) {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+          activeAudio = null;
+        }
+      }
+
+      function playClip(slideIdx, pointIdx, onDone) {
+        stopAudio();
+        if (!voiceEnabled) {
+          stepTimer = setTimeout(onDone, delay(3800));
+          return;
+        }
+        const sNum = String(slideIdx + 1).padStart(2, "0");
+        const src = `audio/s${sNum}-p${pointIdx}.mp3`;
+        const audio = new Audio(src);
+        audio.playbackRate = SPEEDS[speedIdx].rate;
+        activeAudio = audio;
+
+        let finished = false;
+        const finishOnce = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(stepTimer);
+          onDone();
+        };
+
+        audio.addEventListener("ended", finishOnce);
+        audio.addEventListener("error", () => {
+          stepTimer = setTimeout(finishOnce, delay(3400));
+        });
+        audio.play().catch(() => {
+          stepTimer = setTimeout(finishOnce, delay(3400));
+        });
+      }
+
       function runStep() {
         clearTimeout(stepTimer);
         if (!isPlaying) return;
@@ -632,7 +723,7 @@
             currentPoint = 0;
             resetPointsForSlide(currentSlide);
             panToSlide(currentSlide);
-            stepTimer = setTimeout(runStep, delay(1600));
+            stepTimer = setTimeout(runStep, delay(1450));
           } else {
             isPlaying = false;
             playBtn.textContent = "Replay";
@@ -644,23 +735,24 @@
         const activeLi = items[currentPoint];
         activeLi.classList.add("active");
 
-        // Calm, readable pace (~3.8s per point)
-        stepTimer = setTimeout(() => {
+        playClip(currentSlide, currentPoint, () => {
+          if (!isPlaying) return;
           activeLi.classList.remove("active");
           activeLi.classList.add("done");
           currentPoint++;
-          stepTimer = setTimeout(runStep, delay(700));
-        }, delay(3800));
+          stepTimer = setTimeout(runStep, delay(600));
+        });
       }
 
       function jumpToSlide(idx) {
         clearTimeout(stepTimer);
+        stopAudio();
         currentSlide = Math.max(0, Math.min(SLIDES.length - 1, idx));
         currentPoint = 0;
         resetPointsForSlide(currentSlide);
         panToSlide(currentSlide);
         if (isPlaying) {
-          stepTimer = setTimeout(runStep, delay(1300));
+          stepTimer = setTimeout(runStep, delay(1200));
         }
       }
 
@@ -679,6 +771,7 @@
           runStep();
         } else {
           clearTimeout(stepTimer);
+          stopAudio();
         }
       }
 
@@ -686,9 +779,17 @@
       prevBtn.addEventListener("click", () => jumpToSlide(currentSlide - 1));
       nextBtn.addEventListener("click", () => jumpToSlide(currentSlide + 1));
 
+      voiceBtn.addEventListener("click", () => {
+        voiceEnabled = !voiceEnabled;
+        voiceBtn.textContent = voiceEnabled ? "Voice: ON" : "Voice: OFF";
+        voiceBtn.classList.toggle("active", voiceEnabled);
+        if (!voiceEnabled) stopAudio();
+      });
+
       speedBtn.addEventListener("click", () => {
         speedIdx = (speedIdx + 1) % SPEEDS.length;
         speedBtn.textContent = `Speed: ${SPEEDS[speedIdx].label}`;
+        if (activeAudio) activeAudio.playbackRate = SPEEDS[speedIdx].rate;
       });
 
       fsBtn.addEventListener("click", () => {
@@ -721,7 +822,14 @@
 
       buildDeck();
       showControlsTemporarily();
-      setTimeout(runStep, 1400);
+
+      startBtn.addEventListener("click", () => {
+        startOverlay.classList.add("hidden");
+        isPlaying = true;
+        playBtn.textContent = "Pause";
+        playBtn.classList.add("active");
+        setTimeout(runStep, 500);
+      });
     })();
   </script>
 </body>
