@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftPact — 16:9 Metro-Map Video Presentation</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #0b0d12;
+      --bg-canvas: #faf9f5;
+      --grid-line: rgba(17, 24, 39, 0.05);
+      --ink-primary: #111827;
+      --ink-secondary: #4b5563;
+      --ink-muted: #6b7280;
+      --win-light: #ffffff;
+      --win-dark: #141720;
+      --win-border: rgba(17, 24, 39, 0.14);
+      --green: #16a34a;
+      --amber: #f59e0b;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease-cam: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-outer);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Strict 16:9 Recording Stage */
+    .stage-16-9 {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Subtle green corner map accent like reference */
+    .map-park-blob {
+      position: absolute;
+      top: -6%;
+      right: -3%;
+      width: 22%;
+      height: 30%;
+      background: rgba(134, 239, 172, 0.32);
+      border-bottom-left-radius: 48px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top-Left Terminal HUD */
+    .hud-terminal {
+      position: absolute;
+      top: 4.2%;
+      left: 2.2%;
+      z-index: 30;
+      background: #141720;
+      color: #f9fafb;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 1.1vw, 14px);
+      line-height: 1.45;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      min-width: 240px;
+    }
+
+    .hud-series {
+      color: #9ca3af;
+      font-size: 0.88em;
+    }
+
+    .hud-next {
+      color: #fbbf24;
+      font-weight: 500;
+    }
+
+    .hud-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 1.05em;
+      background: #fbbf24;
+      vertical-align: text-bottom;
+      margin-left: 3px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Top-Right App Badge */
+    .hud-brand {
+      position: absolute;
+      top: 4%;
+      right: 2.6%;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(17, 24, 39, 0.12);
+      padding: 6px 12px 6px 6px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .hud-brand img {
+      width: clamp(28px, 2.8vw, 40px);
+      height: clamp(28px, 2.8vw, 40px);
+      border-radius: 9px;
+      object-fit: cover;
+    }
+
+    .hud-brand-text {
+      font-size: clamp(11px, 1.05vw, 14px);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .hud-brand-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 0.78vw, 11px);
+      color: var(--ink-muted);
+    }
+
+    /* Moving Metro Camera World */
+    .metro-world {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      will-change: transform;
+      transition: transform 0.95s var(--ease-cam);
+      z-index: 10;
+    }
+
+    .metro-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Individual Station Stop */
+    .stop-frame {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 12;
+    }
+
+    /* macOS Window Card */
+    .mac-window {
+      width: 72%;
+      border-radius: 14px;
+      border: 1.5px solid var(--win-border);
+      background: var(--win-light);
+      box-shadow: 0 22px 48px rgba(17, 24, 39, 0.12);
+      overflow: hidden;
+      transform: translateY(-6%);
+      transition: opacity 0.45s ease, transform 0.45s var(--ease-cam);
+    }
+
+    .mac-window.dark {
+      background: var(--win-dark);
+      color: #f9fafb;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .mac-titlebar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.95vw, 13px);
+      color: var(--ink-muted);
+    }
+
+    .mac-window.dark .mac-titlebar {
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+      color: #9ca3af;
+    }
+
+    .mac-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mac-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .mac-dot.r { background: #ef4444; }
+    .mac-dot.y { background: #f59e0b; }
+    .mac-dot.g { background: #22c55e; }
+
+    .mac-body {
+      padding: clamp(18px, 2.8vw, 34px) clamp(20px, 3vw, 38px);
+    }
+
+    .win-heading {
+      font-size: clamp(18px, 2.4vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: clamp(12px, 1.8vw, 20px);
+    }
+
+    .point-list {
+      list-style: none;
+      display: grid;
+      gap: clamp(8px, 1.1vw, 13px);
+    }
+
+    .point-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: clamp(7px, 0.9vw, 11px) clamp(10px, 1.2vw, 14px);
+      border-radius: 10px;
+      font-size: clamp(12px, 1.35vw, 18px);
+      font-weight: 500;
+      opacity: 0.32;
+      transform: translateX(-6px);
+      transition: opacity 0.35s ease, transform 0.35s ease, background-color 0.35s ease;
+    }
+
+    .point-item.active {
+      opacity: 1;
+      transform: translateX(0);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .mac-window.dark .point-item.active {
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .point-item.done {
+      opacity: 0.88;
+      transform: translateX(0);
+    }
+
+    .point-check {
+      width: clamp(18px, 1.7vw, 24px);
+      height: clamp(18px, 1.7vw, 24px);
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.72em;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .point-item.done .point-check {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    /* Station Node + Callout Card */
+    .station-anchor {
+      position: absolute;
+      bottom: 13.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .station-callout {
+      background: #ffffff;
+      border: 1.5px solid #111827;
+      border-radius: 12px;
+      padding: 10px 18px;
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.1);
+      min-width: clamp(180px, 22vw, 290px);
+    }
+
+    .station-bar {
+      width: 28px;
+      height: 4px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .station-step {
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 0.82vw, 11px);
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .station-name {
+      font-size: clamp(13px, 1.35vw, 18px);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .station-circle {
+      width: clamp(22px, 2vw, 28px);
+      height: clamp(22px, 2vw, 28px);
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #111827;
+      flex-shrink: 0;
+    }
+
+    .station-num {
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.15vw, 16px);
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* Discreet Recording Controls (Auto-hides on inactivity) */
+    .controls {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(17, 24, 39, 0.88);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      backdrop-filter: blur(8px);
+      transition: opacity 0.35s ease;
+    }
+
+    .controls.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .ctrl-btn.active { background: #16a34a; }
+  </style>
+</head>
+<body>
+  <div class="stage-16-9" id="stage">
+    <div class="map-park-blob" aria-hidden="true"></div>
+
+    <!-- Top-Left Terminal HUD -->
+    <div class="hud-terminal">
+      <div class="hud-series" id="hudSeries">swiftpact &middot; 34 utilities &amp; more coming</div>
+      <div class="hud-next">next: <span id="hudNext">Loading...</span><span class="hud-cursor"></span></div>
+    </div>
+
+    <!-- Top-Right App Brand -->
+    <div class="hud-brand">
+      <img
+        src="https://play-lh.googleusercontent.com/_Th-3NRWbEGoC6ReTGqY8Wd5moZfxB8g4pykt_dCNP-bIlXH1R7OBdMmY5VVMc8Ar2HgLBp-_GVZeblctldfA18=s256"
+        alt="SwiftPact"
+        referrerpolicy="no-referrer"
+      />
+      <div>
+        <div class="hud-brand-text">SwiftPact</div>
+        <div class="hud-brand-sub">34 Utilities+</div>
+      </div>
+    </div>
+
+    <!-- Moving Metro-Map World -->
+    <div class="metro-world" id="metroWorld">
+      <svg class="metro-svg" id="metroSvg"></svg>
+      <!-- Stops injected by JS -->
+    </div>
+
+    <!-- Recording & Playback Controls -->
+    <div class="controls" id="controls">
+      <button type="button" class="ctrl-btn" id="prevBtn" title="Previous Stop">&larr;</button>
+      <button type="button" class="ctrl-btn active" id="playBtn" title="Play / Pause (Space)">Pause</button>
+      <button type="button" class="ctrl-btn" id="nextBtn" title="Next Stop">&rarr;</button>
+      <button type="button" class="ctrl-btn active" id="voiceBtn" title="Toggle Voiceover">Voice: ON</button>
+      <button type="button" class="ctrl-btn" id="fsBtn" title="Fullscreen (F)">Fullscreen</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STOPS = [
+        {
+          file: "swiftpact-intro.md",
+          name: "Meet SwiftPact",
+          color: "#ef4444",
+          dark: false,
+          heading: "SwiftPact: Everyday Utility Suite",
+          points: [
+            "All-in-one Android app built by Harsh Raj Ramam",
+            "34 built-in smart utilities in one lightweight package",
+            "Offline-first, fast, and zero account sign-up required",
+            "And even more utilities coming in upcoming updates"
+          ]
+        },
+        {
+          file: "34-utilities-plus.md",
+          name: "34 Utilities & More",
+          color: "#ef4444",
+          dark: true,
+          heading: "Why 34+ Tools in One App?",
+          points: [
+            "Replaces dozens of single-purpose utility apps",
+            "Organized cleanly across 6 everyday categories",
+            "Runs 100% on-device with minimal battery usage",
+            "New tools and enhancements are continuously added"
+          ]
+        },
+        {
+          file: "decisions-social.md",
+          name: "Decisions & Social",
+          color: "#2563eb",
+          dark: false,
+          heading: "Decisions & Social (6 Tools)",
+          points: [
+            "Dice Roller (Multi-die) & 3D Animated Coin Flip",
+            "Random Number Generator & Custom List Picker",
+            "Spinning Wheel of Fortune for quick choices",
+            "Imposter Group Party Game Mode for friends"
+          ]
+        },
+        {
+          file: "finance-math.md",
+          name: "Finance & Math",
+          color: "#2563eb",
+          dark: true,
+          heading: "Finance & Mathematics (5 Tools)",
+          points: [
+            "Smart Tip & Bill Splitter for group outings",
+            "Loan, EMI & Interest Calculator for quick planning",
+            "Real-Time Currency & Universal Unit Converters",
+            "Sale, Discount & Tax Calculator built in"
+          ]
+        },
+        {
+          file: "media-visual.md",
+          name: "Media & Visual",
+          color: "#16a34a",
+          dark: false,
+          heading: "Media & Visual Tools (6 Tools)",
+          points: [
+            "Local Video Player (16:9 & Fullscreen) + Stream Player",
+            "High-Quality Audio Voice Recorder",
+            "Fast QR & Barcode Scanner using on-device camera",
+            "Flashlight Strobe & Hex / RGB Color Palette Picker"
+          ]
+        },
+        {
+          file: "time-productivity.md",
+          name: "Time & Productivity",
+          color: "#16a34a",
+          dark: true,
+          heading: "Time & Productivity (6 Tools)",
+          points: [
+            "High-Precision Lap Stopwatch & Countdown Timer",
+            "World Time Clock & Global Timezones",
+            "Quick Notes & Offline Scratchpad",
+            "Text Case Converter & Live Word Counter"
+          ]
+        },
+        {
+          file: "sensors-precision.md",
+          name: "Sensors & Precision",
+          color: "#f59e0b",
+          dark: false,
+          heading: "Sensors & Precision (5 Tools)",
+          points: [
+            "Digital Compass with Azimuth & 2D Bubble Level",
+            "Decibel Sound & Ambient Noise Meter",
+            "On-Screen Calibration Ruler / Scale",
+            "Device Hardware Sensor Diagnostics"
+          ]
+        },
+        {
+          file: "health-daily.md",
+          name: "Health & Daily Care",
+          color: "#f59e0b",
+          dark: true,
+          heading: "Health & Daily Care (4 Tools)",
+          points: [
+            "Body Mass Index (BMI) Calculator",
+            "Daily Water Hydration Tracker",
+            "Guided Breathing Relaxation Coach",
+            "Age & Date Difference Calculator"
+          ]
+        },
+        {
+          file: "privacy-first.md",
+          name: "Privacy & Android",
+          color: "#6366f1",
+          dark: false,
+          heading: "Privacy-First Architecture",
+          points: [
+            "100% on-device processing — no personal data harvested",
+            "Permissions requested only when you open a tool",
+            "Ready for Android 15 & Android 16 devices",
+            "Transparent Privacy Policy & Terms of Service"
+          ]
+        },
+        {
+          file: "more-coming.md",
+          name: "Get SwiftPact",
+          color: "#6366f1",
+          dark: true,
+          heading: "34 Utilities Today. More Coming.",
+          points: [
+            "Available now on Google Play (com.coffye.eezmmd)",
+            "More smart offline utilities are on the roadmap",
+            "Visit harshrajramam.github.io/swiftpact/",
+            "Download SwiftPact and simplify your daily toolkit"
+          ]
+        }
+      ];
+
+      const stage = document.getElementById("stage");
+      const metroWorld = document.getElementById("metroWorld");
+      const metroSvg = document.getElementById("metroSvg");
+      const hudNext = document.getElementById("hudNext");
+      const controls = document.getElementById("controls");
+      const playBtn = document.getElementById("playBtn");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const voiceBtn = document.getElementById("voiceBtn");
+      const fsBtn = document.getElementById("fsBtn");
+
+      let stageWidth = stage.clientWidth;
+      let stageHeight = stage.clientHeight;
+      let currentStop = 0;
+      let currentPoint = 0;
+      let isPlaying = true;
+      let voiceEnabled = true;
+      let stepTimer = null;
+      let hideCtrlTimer = null;
+
+      function buildWorld() {
+        stageWidth = stage.clientWidth;
+        stageHeight = stage.clientHeight;
+        metroWorld.style.width = `${STOPS.length * stageWidth}px`;
+        metroSvg.setAttribute("width", String(STOPS.length * stageWidth));
+        metroSvg.setAttribute("height", String(stageHeight));
+
+        // Clear previous stops
+        metroWorld.querySelectorAll(".stop-frame").forEach((el) => el.remove());
+
+        // Build SVG track path connecting stop anchors
+        const yBase = stageHeight * 0.845;
+        let svgHtml = "";
+        for (let i = 0; i < STOPS.length - 1; i++) {
+          const x1 = i * stageWidth + stageWidth * 0.5;
+          const x2 = (i + 1) * stageWidth + stageWidth * 0.5;
+          const midX = (x1 + x2) / 2;
+          const yOffset = i % 2 === 0 ? 18 : -18;
+          svgHtml += `<path d="M ${x1} ${yBase} Q ${midX} ${yBase + yOffset} ${x2} ${yBase}" fill="none" stroke="${STOPS[i].color}" stroke-width="7" stroke-linecap="round" />`;
+        }
+        metroSvg.innerHTML = svgHtml;
+
+        STOPS.forEach((stop, idx) => {
+          const frame = document.createElement("section");
+          frame.className = "stop-frame";
+          frame.style.left = `${idx * stageWidth}px`;
+          frame.style.width = `${stageWidth}px`;
+          frame.dataset.stop = String(idx);
+
+          const numStr = String(idx + 1).padStart(2, "0");
+          const totalStr = String(STOPS.length).padStart(2, "0");
+
+          frame.innerHTML = `
+            <div class="mac-window ${stop.dark ? "dark" : ""}">
+              <div class="mac-titlebar">
+                <div class="mac-dots">
+                  <span class="mac-dot r"></span>
+                  <span class="mac-dot y"></span>
+                  <span class="mac-dot g"></span>
+                </div>
+                <span>${stop.file}</span>
+              </div>
+              <div class="mac-body">
+                <h2 class="win-heading">${stop.heading}</h2>
+                <ul class="point-list">
+                  ${stop.points
+                    .map(
+                      (pt, pIdx) => `
+                    <li class="point-item" data-point="${pIdx}">
+                      <span class="point-check">&#10003;</span>
+                      <span>${pt}</span>
+                    </li>
+                  `
+                    )
+                    .join("")}
+                </ul>
+              </div>
+            </div>
+
+            <div class="station-anchor">
+              <div class="station-callout">
+                <div class="station-bar" style="background: ${stop.color};"></div>
+                <div class="station-step">STOP ${numStr} / ${totalStr}</div>
+                <div class="station-name">${stop.name}</div>
+              </div>
+              <div class="station-circle"></div>
+              <span class="station-num">${numStr}</span>
+            </div>
+          `;
+          metroWorld.appendChild(frame);
+        });
+
+        panToStop(currentStop);
+      }
+
+      function panToStop(idx) {
+        metroWorld.style.transform = `translate3d(-${idx * stageWidth}px, 0, 0)`;
+        const nextStop = STOPS[idx + 1];
+        hudNext.textContent = nextStop ? nextStop.name : "Download SwiftPact on Google Play";
+      }
+
+      function resetPointsForStop(idx) {
+        const frame = metroWorld.querySelector(`.stop-frame[data-stop="${idx}"]`);
+        if (!frame) return;
+        frame.querySelectorAll(".point-item").forEach((li) => {
+          li.classList.remove("active", "done");
+        });
+      }
+
+      function speakText(text, onDone) {
+        if (!voiceEnabled || !("speechSynthesis" in window)) {
+          stepTimer = setTimeout(onDone, 2200);
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 1.04;
+        utter.pitch = 1.0;
+        let finished = false;
+        const finishOnce = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(stepTimer);
+          onDone();
+        };
+        utter.onend = finishOnce;
+        utter.onerror = finishOnce;
+        // Fallback timer in case browser pauses speech synthesis
+        stepTimer = setTimeout(finishOnce, Math.max(2600, text.length * 75));
+        window.speechSynthesis.speak(utter);
+      }
+
+      function runStep() {
+        clearTimeout(stepTimer);
+        if (!isPlaying) return;
+
+        const stop = STOPS[currentStop];
+        const frame = metroWorld.querySelector(`.stop-frame[data-stop="${currentStop}"]`);
+        if (!stop || !frame) return;
+
+        const items = frame.querySelectorAll(".point-item");
+        if (currentPoint >= items.length) {
+          // All points on this stop completed -> pan to next stop
+          if (currentStop < STOPS.length - 1) {
+            currentStop++;
+            currentPoint = 0;
+            resetPointsForStop(currentStop);
+            panToStop(currentStop);
+            stepTimer = setTimeout(runStep, 1050);
+          } else {
+            isPlaying = false;
+            playBtn.textContent = "Replay";
+            playBtn.classList.remove("active");
+          }
+          return;
+        }
+
+        const activeLi = items[currentPoint];
+        activeLi.classList.add("active");
+
+        const spoken = currentPoint === 0 ? `${stop.heading}. ${stop.points[currentPoint]}` : stop.points[currentPoint];
+        speakText(spoken, () => {
+          activeLi.classList.remove("active");
+          activeLi.classList.add("done");
+          currentPoint++;
+          stepTimer = setTimeout(runStep, 350);
+        });
+      }
+
+      function jumpToStop(idx) {
+        clearTimeout(stepTimer);
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        currentStop = Math.max(0, Math.min(STOPS.length - 1, idx));
+        currentPoint = 0;
+        resetPointsForStop(currentStop);
+        panToStop(currentStop);
+        if (isPlaying) {
+          stepTimer = setTimeout(runStep, 950);
+        }
+      }
+
+      function togglePlay() {
+        if (!isPlaying && currentStop === STOPS.length - 1 && currentPoint >= STOPS[currentStop].points.length) {
+          isPlaying = true;
+          playBtn.textContent = "Pause";
+          playBtn.classList.add("active");
+          jumpToStop(0);
+          return;
+        }
+        isPlaying = !isPlaying;
+        playBtn.textContent = isPlaying ? "Pause" : "Play";
+        playBtn.classList.toggle("active", isPlaying);
+        if (isPlaying) {
+          runStep();
+        } else {
+          clearTimeout(stepTimer);
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        }
+      }
+
+      playBtn.addEventListener("click", togglePlay);
+      prevBtn.addEventListener("click", () => jumpToStop(currentStop - 1));
+      nextBtn.addEventListener("click", () => jumpToStop(currentStop + 1));
+
+      voiceBtn.addEventListener("click", () => {
+        voiceEnabled = !voiceEnabled;
+        voiceBtn.textContent = voiceEnabled ? "Voice: ON" : "Voice: OFF";
+        voiceBtn.classList.toggle("active", voiceEnabled);
+        if (!voiceEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      });
+
+      fsBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          stage.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      function showControlsTemporarily() {
+        controls.classList.remove("hidden");
+        clearTimeout(hideCtrlTimer);
+        hideCtrlTimer = setTimeout(() => {
+          if (isPlaying) controls.classList.add("hidden");
+        }, 2500);
+      }
+
+      stage.addEventListener("mousemove", showControlsTemporarily);
+      stage.addEventListener("touchstart", showControlsTemporarily, { passive: true });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+        if (e.key === "ArrowRight") jumpToStop(currentStop + 1);
+        if (e.key === "ArrowLeft") jumpToStop(currentStop - 1);
+        if (e.key.toLowerCase() === "f") fsBtn.click();
+      });
+
+      window.addEventListener("resize", buildWorld);
+
+      buildWorld();
+      showControlsTemporarily();
+      setTimeout(runStep, 900);
+    })();
+  </script>
+</body>
+</html>
