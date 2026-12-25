@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Privacy Policy — Harsh Raj Ramam | Google Play Apps</title>
   <meta name="description" content="Official Privacy Policy for Android applications published on Google Play by Harsh Raj Ramam, including SwiftPact." />
   <meta name="robots" content="index, follow" />
@@ -38,7 +38,7 @@
     }
 
     html, body {
-      overflow-x: hidden;
+      overflow-x: hidden; touch-action: pan-x pan-y;
       max-width: 100%;
       user-select: none;
       -webkit-user-select: none;
@@ -238,6 +238,12 @@
     ["copy", "cut", "contextmenu"].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault()));
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "x"].includes(e.key.toLowerCase())) e.preventDefault();
+    });
+  
+    document.addEventListener("gesturestart", (e) => e.preventDefault());
+    document.addEventListener("wheel", (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "0"].includes(e.key)) e.preventDefault();
     });
   </script>
 </body>

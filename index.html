@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Harsh Raj Ramam — Independent Software Developer &amp; CA Inter (ICAI)</title>
   <meta name="description" content="Harsh Raj Ramam is an Independent Software Developer and CA Intermediate student (ICAI) based in Begusarai, Bihar, India, merging scalable software architecture with robust business and financial logic." />
   <meta name="keywords" content="Harsh Raj Ramam, Independent Software Developer, Android Developer, SwiftPact, Honhar International School, Sangam Electric, Google Play Developer, CA Intermediate, ICAI, Begusarai, Bihar, India" />
@@ -89,6 +89,12 @@
       "https://play.google.com/store/apps/dev?id=6235493341517229057"
     ]
   }
+  
+    document.addEventListener("gesturestart", (e) => e.preventDefault());
+    document.addEventListener("wheel", (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "0"].includes(e.key)) e.preventDefault();
+    });
   </script>
 
   <style>
@@ -133,7 +139,7 @@
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+      overflow-x: hidden; touch-action: pan-x pan-y;
       max-width: 100%;
     }
 

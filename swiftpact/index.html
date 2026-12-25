@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SwiftPact — All-in-One Everyday Utility Suite | Harsh Raj Ramam</title>
   <meta name="description" content="SwiftPact is an all-in-one offline-first Android multi-utility suite featuring 34 daily tools across 6 categories, built by Harsh Raj Ramam." />
   <meta name="theme-color" content="#fafaf9" />
@@ -27,7 +27,7 @@
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      overflow-x: hidden;
+      overflow-x: hidden; touch-action: pan-x pan-y;
       max-width: 100%;
       background: var(--bg-page);
       color: var(--ink-primary);
@@ -224,6 +224,12 @@
     ["copy", "cut", "contextmenu"].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault()));
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "x"].includes(e.key.toLowerCase())) e.preventDefault();
+    });
+  
+    document.addEventListener("gesturestart", (e) => e.preventDefault());
+    document.addEventListener("wheel", (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "0"].includes(e.key)) e.preventDefault();
     });
   </script>
 </body>
