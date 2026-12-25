@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg-page: #fafaf9; --bg-surface: #ffffff; --border: #e5e5e3; --border-strong: #d4d4d0; --ink-primary: #111827; --ink-secondary: #52525b; --ink-muted: #71717a; --font-sans: "DM Sans", -apple-system, sans-serif; --font-mono: "JetBrains Mono", monospace; }
+    :root { --bg-page: #fafaf9; --bg-surface: #ffffff; --bg-subtle: #f4f4f2; --border: #e5e5e3; --border-strong: #d4d4d0; --ink-primary: #111827; --ink-secondary: #52525b; --ink-muted: #71717a; --font-sans: "DM Sans", -apple-system, sans-serif; --font-mono: "JetBrains Mono", monospace; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { overflow-x: hidden; touch-action: pan-x pan-y; max-width: 100%; background: var(--bg-page); color: var(--ink-primary); font-family: var(--font-sans); line-height: 1.7; user-select: none; -webkit-user-select: none; }
     a, a:link, a:visited, a:hover, a:active, a:focus { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
@@ -21,30 +21,52 @@
     .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: clamp(20px, 4vw, 38px); }
     h1 { font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 700; margin-bottom: 6px; }
     .meta { color: var(--ink-muted); font-size: 0.88rem; margin-bottom: 20px; }
-    h2 { font-size: 1.06rem; font-weight: 700; margin-top: 20px; margin-bottom: 8px; }
-    p { color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 12px; }
+    h2 { font-size: 1.06rem; font-weight: 700; margin-top: 22px; margin-bottom: 8px; }
+    p, ul { color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 12px; }
+    ul { padding-left: 20px; }
+    li + li { margin-top: 6px; }
+    .contact-box { margin-top: 22px; padding: 16px 18px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .contact-box p { margin-bottom: 4px; font-size: 0.92rem; }
+    .contact-box p:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
   <main class="container">
     <div class="topbar">
       <a href="index.html" class="back-link">&larr; Back to App</a>
-      <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted);">Honhar International School</span>
+      <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted);">com.publyne.honharinternationalschool</span>
     </div>
     <article class="card">
       <h1>Privacy Policy — Honhar International School</h1>
-      <p class="meta">Developer: Harsh Raj Ramam</p>
+      <p class="meta">Last Updated: January 13, 2026 &bull; Developer: Harsh Raj Ramam</p>
+
+      <h2>01. Introduction</h2>
       <p>
-        This Privacy Policy applies to the <strong>Honhar International School</strong> Android application published on Google Play by <strong>Harsh Raj Ramam</strong>.
+        At <strong>Honhar International School (HIS)</strong>, we are committed to protecting the privacy and security of our students, parents, teachers, and administrative staff. This policy outlines our data practices for school management systems and mobile applications.
       </p>
-      <h2>1. Data Usage</h2>
-      <p>
-        The application processes institutional academic data (such as exams, results, and attendance) strictly for authorized students, parents, and school staff of Honhar International School.
-      </p>
-      <h2>2. Data Protection</h2>
-      <p>
-        We do not sell or rent user information to third parties. Reasonable technical safeguards are maintained to protect institutional and academic records.
-      </p>
+
+      <h2>02. Data Security &amp; Encryption</h2>
+      <p>We implement enterprise-grade security to protect sensitive educational data:</p>
+      <ul>
+        <li><strong>Encrypted Storage:</strong> Sensitive fields like Student Names, Parent Names, Exam Titles, and Subjects are encrypted before database storage.</li>
+        <li><strong>Secure Decryption:</strong> Data is only decrypted temporarily on the server-side for authorized functions like generating Admit Cards or Routines.</li>
+        <li><strong>Media Assets:</strong> Student photographs are handled as secure BLOB data or Base64 strings to prevent unauthorized direct URL access.</li>
+      </ul>
+
+      <h2>03. Purpose of Information</h2>
+      <p>Collected information is used exclusively for the operational needs of the institution:</p>
+      <ul>
+        <li>Academic administration (Grade and Section management).</li>
+        <li>Issuing official examination documents like Admit Cards.</li>
+        <li>Managing dynamic application links and app redirects via Firebase.</li>
+      </ul>
+
+      <div class="contact-box">
+        <p><strong>Contact Administration:</strong> Honhar International School</p>
+        <p><strong>Address:</strong> SONMA (Station Road Durga Asthan), PIN-848201</p>
+        <p><strong>Helpline:</strong> 8409745457, 9534301104</p>
+        <p><strong>Official Email:</strong> official@honharinternationalschool.com</p>
+      </div>
     </article>
   </main>
   <script>
@@ -52,7 +74,6 @@
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "x"].includes(e.key.toLowerCase())) e.preventDefault();
     });
-  
     document.addEventListener("gesturestart", (e) => e.preventDefault());
     document.addEventListener("wheel", (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
     document.addEventListener("keydown", (e) => {

@@ -5,4 +5,5 @@ Disallow: /privacy.html
 Disallow: /swiftpact/privacypolicy.html
 Disallow: /swiftpact/termsandservice.html
 Disallow: /honhar-international-school/privacypolicy.html
+Disallow: /honhar-international-school/termsandservice.html
 Disallow: /sangam-electric/privacypolicy.html
