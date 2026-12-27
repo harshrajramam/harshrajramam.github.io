@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /assets/
-Disallow: /privacy.html
-Disallow: /swiftpact/privacypolicy.html
-Disallow: /swiftpact/termsandservice.html
-Disallow: /sangam-electric/privacypolicy.html
+
+Sitemap: https://harshrajramam.github.io/sitemap.xml
