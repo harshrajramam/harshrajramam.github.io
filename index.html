@@ -170,30 +170,60 @@
 
   <style>
     :root {
+      /* Two-Color Palette: Ink (#111827) + Emerald (#15803d) on Warm Paper */
       --bg-page: #fafaf9;
       --bg-surface: #ffffff;
       --bg-subtle: #f4f4f2;
-      --bg-nav: rgba(250, 250, 249, 0.88);
+      --bg-nav: rgba(250, 250, 249, 0.9);
       --border: #e5e5e3;
       --border-strong: #d4d4d0;
       --ink-primary: #111827;
       --ink-secondary: #52525b;
       --ink-muted: #71717a;
-      --accent: #111827;
-      --accent-soft: #f4f4f2;
+      --accent: #15803d;
+      --accent-soft: #f0fdf4;
+      --accent-border: #bbf7d0;
       --green: #15803d;
       --green-soft: #f0fdf4;
+
+      /* 8px Spacing System */
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 40px;
+      --space-6: 48px;
+      --space-8: 64px;
+      --space-9: 72px;
+      --space-10: 80px;
+
+      /* Typography System */
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.25rem;
+      --text-2xl: 1.625rem;
+      --text-3xl: 2.125rem;
+      --text-hero: clamp(2.25rem, 4.5vw, 3.35rem);
+
+      /* Depth & Material */
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
       --radius-pill: 9999px;
-      --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
-      --shadow-sm: 0 4px 16px -4px rgba(17, 24, 39, 0.06);
-      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-1: 0 1px 2px rgba(17, 24, 39, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-2: 0 8px 24px -6px rgba(17, 24, 39, 0.08), 0 2px 6px -2px rgba(17, 24, 39, 0.04);
+      --shadow-3: 0 24px 48px -12px rgba(17, 24, 39, 0.14);
+
+      /* Motion (150ms snappy micro-interactions) */
+      --dur-fast: 150ms;
+      --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --container-max: 1080px;
       --nav-height: 64px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -296,14 +326,75 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-1);
       min-width: 0;
-      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+      transition: border-color var(--dur-fast) var(--ease-fast), box-shadow var(--dur-fast) var(--ease-fast), transform var(--dur-fast) var(--ease-fast);
     }
 
     .card:hover {
       border-color: var(--border-strong);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-2);
+    }
+
+    /* Top Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 250;
+      pointer-events: none;
+    }
+
+    /* Brand Motif: Geometric Corner Brackets */
+    .brand-motif {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    /* Clear Offer Box */
+    .offer-box {
+      padding: var(--space-2);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-1);
+      margin-bottom: var(--space-3);
+      max-width: 580px;
+    }
+
+    .offer-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .offer-text {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      line-height: 1.55;
     }
 
     .btn {
@@ -1022,7 +1113,8 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: var(--space-2);
+      perspective: 1000px;
     }
 
     .gallery-card {
@@ -1031,8 +1123,11 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--bg-surface);
+      box-shadow: var(--shadow-1);
       cursor: pointer;
-      transition: border-color 0.25s ease, transform 0.25s var(--ease);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-color var(--dur-fast) var(--ease-fast), box-shadow var(--dur-fast) var(--ease-fast), transform var(--dur-fast) var(--ease-fast);
     }
 
     .gallery-card.hidden {
@@ -1040,8 +1135,8 @@
     }
 
     .gallery-card:hover {
-      transform: translateY(-2px);
       border-color: var(--border-strong);
+      box-shadow: var(--shadow-3);
     }
 
     .gallery-media {
@@ -1055,7 +1150,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.45s var(--ease);
+      transition: transform var(--dur-fast) var(--ease-fast);
     }
 
     .gallery-card:hover .gallery-media img {
@@ -1345,17 +1440,12 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <!-- Sticky Minimalist Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="nav-brand" aria-label="Harsh Raj Ramam Home">
-        <img
-          src="https://0.gravatar.com/avatar/a365e5c6636d7e0cacfcc4e09f1523972983353cd1204d154f05f92bdf1ab02a?size=128"
-          alt="Harsh Raj Ramam"
-          class="nav-avatar"
-          width="30"
-          height="30"
-        />
+        <span class="brand-motif" aria-hidden="true">[HR]</span>
         <span>Harsh Raj Ramam</span>
       </a>
 
@@ -1423,20 +1513,27 @@
           </p>
 
           <p class="hero-bio">
-            Independent software developer creating modern digital products, Android apps, and web solutions while pursuing the Chartered Accountancy qualification at the CA Intermediate level with ICAI. Combining clean software engineering with financial accounting, auditing, and regulatory compliance to build efficient, value-driven products.
+            Independent software developer creating modern digital products, Android apps, and web solutions while pursuing the Chartered Accountancy qualification at the CA Intermediate level with ICAI.
           </p>
 
+          <div class="offer-box">
+            <div class="offer-label">Clear Offer &bull; Available for Projects</div>
+            <p class="offer-text">
+              I build production-ready <strong>Android apps</strong>, <strong>fast websites</strong>, and <strong>business/billing software</strong> engineered with CA-level financial &amp; compliance logic.
+            </p>
+          </div>
+
           <div class="hero-actions">
+            <a href="#connect" class="btn btn-primary">
+              Start a Project &rarr;
+            </a>
             <a
               href="https://play.google.com/store/apps/dev?id=6235493341517229057"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary"
+              class="btn btn-secondary"
             >
               Google Play Portfolio &nearr;
-            </a>
-            <a href="#connect" class="btn btn-secondary">
-              Connect Hub
             </a>
           </div>
         </div>
@@ -2160,6 +2257,7 @@
       }
 
       const navbar = document.getElementById("navbar");
+      const scrollProgress = document.getElementById("scrollProgress");
       const navLinks = document.querySelectorAll(".nav-link[data-section]");
       const sections = ["about", "apps", "timeline", "gallery", "connect"]
         .map((id) => document.getElementById(id))
@@ -2170,6 +2268,11 @@
         () => {
           if (navbar) {
             navbar.classList.toggle("scrolled", window.scrollY > 20);
+          }
+          if (scrollProgress) {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+            scrollProgress.style.transform = `scaleX(${ratio})`;
           }
         },
         { passive: true }
@@ -2287,6 +2390,15 @@
             e.preventDefault();
             triggerOpen();
           }
+        });
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(1000px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateZ(8px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
         });
       });
 
